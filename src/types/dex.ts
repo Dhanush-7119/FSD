@@ -1,4 +1,11 @@
-export type AppView = 'home' | 'workspace';
+export type AppView =
+  | 'home'
+  | 'modules-page'
+  | 'sales-path-page'
+  | 'governance-page'
+  | 'pricing-page'
+  | 'about-page'
+  | 'workspace';
 
 export type WorkspaceTab =
   | 'leads'

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MODULE_FAMILY, ROLE_MATRIX } from '../data/initialData';
 import {
+  AppView,
   Invoice,
   Lead,
   ModuleFamilySpec,
@@ -22,6 +23,7 @@ interface LandingPageProps {
   revenueEntries: RevenueEntry[];
   onPreviewPdf: (quote: Quote) => void;
   onOpenWorkspaceTab: (tab: WorkspaceTab) => void;
+  onNavigateView: (view: AppView) => void;
   onOpenDemo: (planName?: string) => void;
   onSelectModule: (mod: ModuleFamilySpec) => void;
   onTestRoleInWorkspace: (role: RoleTier) => void;
@@ -154,6 +156,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   revenueEntries,
   onPreviewPdf,
   onOpenWorkspaceTab,
+  onNavigateView,
   onOpenDemo,
   onSelectModule,
   onTestRoleInWorkspace,
@@ -400,6 +403,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </button>
             ))}
           </div>
+
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => onNavigateView('modules-page')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/25 text-light-on-primary font-label text-label-sm hover:bg-white/20 transition-colors cursor-pointer"
+            >
+              <span>Explore Full Module Specs, SKU Catalogue &amp; Domain Checker</span>
+              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -486,6 +500,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </button>
               ),
             )}
+          </div>
+
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => onNavigateView('sales-path-page')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-sm hover:border-light-primary shadow-sm transition-colors cursor-pointer"
+            >
+              <span>Launch Interactive 6-Stage State Machine Blueprint</span>
+              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
           </div>
         </div>
       </section>
@@ -858,6 +883,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
             </div>
           </div>
+
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => onNavigateView('governance-page')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-sm hover:border-light-primary shadow-sm transition-colors cursor-pointer"
+            >
+              <span>View Full 7-Role Comparison Table &amp; Visibility Simulator</span>
+              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -949,6 +985,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 Choose Plan
               </button>
             </article>
+          </div>
+
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => onNavigateView('pricing-page')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:border-light-primary transition-colors cursor-pointer"
+            >
+              <span>Compare Full Feature Matrix &amp; Rollout ROI Calculator</span>
+              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
           </div>
         </div>
       </section>

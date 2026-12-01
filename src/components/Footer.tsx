@@ -1,20 +1,22 @@
 import React from 'react';
-import { WorkspaceTab } from '../types/dex';
+import { AppView, WorkspaceTab } from '../types/dex';
 
 interface FooterProps {
+  onNavigateView: (view: AppView) => void;
   onNavigateHomeSection: (sectionId: string) => void;
   onOpenWorkspaceTab: (tab: WorkspaceTab) => void;
 }
 
-const FOOTER_LINKS: { id: string; label: string }[] = [
-  { id: 'modules', label: 'Modules' },
-  { id: 'sales-path', label: 'Sales Path' },
-  { id: 'intelligence', label: 'Lead Scoring' },
-  { id: 'governance', label: 'Governance' },
-  { id: 'plans', label: 'Pricing' },
+const FOOTER_PAGE_LINKS: { view: AppView; label: string }[] = [
+  { view: 'modules-page', label: 'Modules' },
+  { view: 'sales-path-page', label: 'Sales Path' },
+  { view: 'governance-page', label: 'Governance' },
+  { view: 'pricing-page', label: 'Pricing' },
+  { view: 'about-page', label: 'About Colakin' },
 ];
 
 export const Footer: React.FC<FooterProps> = ({
+  onNavigateView,
   onNavigateHomeSection,
   onOpenWorkspaceTab,
 }) => {
@@ -32,16 +34,23 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-gutter-lg font-label text-label-lg text-light-on-primary">
-            {FOOTER_LINKS.map((link) => (
+            {FOOTER_PAGE_LINKS.map((link) => (
               <button
-                key={link.id}
+                key={link.view}
                 type="button"
-                onClick={() => onNavigateHomeSection(link.id)}
+                onClick={() => onNavigateView(link.view)}
                 className="hover:underline cursor-pointer"
               >
                 {link.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => onNavigateHomeSection('intelligence')}
+              className="hover:underline cursor-pointer"
+            >
+              Lead Scoring
+            </button>
             <button
               type="button"
               onClick={() => onOpenWorkspaceTab('leads')}
@@ -53,13 +62,17 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="pt-6 border-t border-light-primary-container flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-body text-body-sm text-light-inverse-on-surface">
-          <div className="flex items-center gap-gutter-md">
+          <button
+            type="button"
+            onClick={() => onNavigateView('about-page')}
+            className="flex items-center gap-gutter-md hover:underline cursor-pointer"
+          >
             <span>Australia</span>
             <span>•</span>
             <span>India</span>
             <span>•</span>
             <span>United States</span>
-          </div>
+          </button>
           <span>© 2026 COLAKIN PTY LTD • ALL RIGHTS RESERVED</span>
         </div>
       </div>

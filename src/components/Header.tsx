@@ -3,6 +3,7 @@ import { AppView, RoleTier } from '../types/dex';
 
 interface HeaderProps {
   currentView: AppView;
+  onNavigateView: (view: AppView) => void;
   onNavigateHomeSection: (sectionId: string) => void;
   onEnterWorkspace: () => void;
   onOpenDemo: () => void;
@@ -10,16 +11,17 @@ interface HeaderProps {
   activeUser: { name: string; role: RoleTier } | null;
 }
 
-const SECTION_LINKS: { id: string; label: string }[] = [
-  { id: 'modules', label: 'Modules' },
-  { id: 'sales-path', label: 'Sales Path' },
+const SECTION_LINKS: { id: string; label: string; pageView?: AppView }[] = [
+  { id: 'modules', label: 'Modules', pageView: 'modules-page' },
+  { id: 'sales-path', label: 'Sales Path', pageView: 'sales-path-page' },
   { id: 'intelligence', label: 'Lead Scoring' },
-  { id: 'governance', label: 'Governance' },
-  { id: 'plans', label: 'Pricing' },
+  { id: 'governance', label: 'Governance', pageView: 'governance-page' },
+  { id: 'plans', label: 'Pricing', pageView: 'pricing-page' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
   currentView,
+  onNavigateView,
   onNavigateHomeSection,
   onEnterWorkspace,
   onOpenDemo,
@@ -28,26 +30,34 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleSectionClick = (sectionId: string) => {
+  const handleNavClick = (item: { id: string; pageView?: AppView }) => {
     setMobileMenuOpen(false);
-    onNavigateHomeSection(sectionId);
+    if (currentView !== 'home' && item.pageView) {
+      onNavigateView(item.pageView);
+    } else {
+      onNavigateHomeSection(item.id);
+    }
   };
 
   return (
     <header className="sticky top-0 z-40 bg-light-surface colakin-hero-glow border-b border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
-        {/* Colakin Brand Logo Left */}
+        {/* Colakin Brand Logo + Wordmark Left */}
         <button
           type="button"
-          onClick={() => handleSectionClick('top')}
+          onClick={() => {
+            setMobileMenuOpen(false);
+            onNavigateHomeSection('top');
+          }}
           className="inline-flex items-center gap-2.5 shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           aria-label="Colakin Home"
         >
           <img
             src="/colakin-logo.png"
             alt="Colakin"
-            className="h-9 sm:h-10 w-auto object-contain"
+            className="h-8 w-auto object-contain"
           />
+          <span className="font-headline text-headline-sm text-light-primary">Colakin</span>
         </button>
 
         {/* Center 5 Floating Pill Nav Links (Exact Colakin Signature) */}
@@ -55,16 +65,23 @@ export const Header: React.FC<HeaderProps> = ({
           className="hidden lg:flex items-center gap-gutter-sm"
           aria-label="Primary navigation"
         >
-          {SECTION_LINKS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleSectionClick(item.id)}
-              className="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm font-label text-label-lg text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
-            >
-              {item.label}
-            </button>
-          ))}
+          {SECTION_LINKS.map((item) => {
+            const isActivePage = item.pageView && currentView === item.pageView;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item)}
+                className={`px-4 py-2 rounded-full border shadow-sm font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap ${
+                  isActivePage
+                    ? 'bg-light-primary text-light-on-primary border-light-primary'
+                    : 'bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
         {/* Right: DeX Badge + Live CRM Mockup Trigger + Request a Demo CTA */}
@@ -73,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => {
               if (currentView === 'workspace') {
-                handleSectionClick('top');
+                onNavigateHomeSection('top');
               } else {
                 onEnterWorkspace();
               }
@@ -136,12 +153,22 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => handleSectionClick(item.id)}
+                onClick={() => handleNavClick(item)}
                 className="text-left px-4 py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer"
               >
                 {item.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onNavigateView('about-page');
+              }}
+              className="text-left px-4 py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer"
+            >
+              About Colakin
+            </button>
             <div className="pt-2 mt-1 border-t border-light-outline-variant flex gap-2">
               <button
                 type="button"

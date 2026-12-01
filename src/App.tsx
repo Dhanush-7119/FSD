@@ -9,6 +9,7 @@ import {
   ScheduleDemoModal,
   SignInModal,
 } from './components/Modals';
+import { WebsitePages } from './components/WebsitePages';
 import { Workspace } from './components/Workspace';
 import {
   INITIAL_AUDIT_LOGS,
@@ -92,6 +93,11 @@ export default function App() {
       checksum: makeChecksum(`${now}-${action}-${entity}`),
     };
     setAuditLogs((prev) => [entry, ...prev]);
+  };
+
+  const navigateView = (view: AppView) => {
+    setCurrentView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navigateHomeSection = (sectionId: string) => {
@@ -418,6 +424,7 @@ export default function App() {
     <div id="top" className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       <Header
         currentView={currentView}
+        onNavigateView={navigateView}
         onNavigateHomeSection={navigateHomeSection}
         onEnterWorkspace={() => openWorkspaceAt('leads')}
         onOpenDemo={() => {
@@ -439,11 +446,43 @@ export default function App() {
             revenueEntries={revenueEntries}
             onPreviewPdf={(q) => setPdfQuote(q)}
             onOpenWorkspaceTab={openWorkspaceAt}
+            onNavigateView={navigateView}
             onOpenDemo={(planName) => {
               setDemoInitialPlan(planName || 'DeX Sales Business');
               setDemoModalOpen(true);
             }}
             onSelectModule={(mod) => setActiveModuleModal(mod)}
+            onTestRoleInWorkspace={(role) => {
+              setCurrentRole(role);
+              setSignedInUser({ name: currentActor, role });
+              appendAudit(`Entered Live CRM as ${role}`, 'RBAC-SESSION', role);
+              openWorkspaceAt('leads');
+            }}
+          />
+        )}
+
+        {(currentView === 'modules-page' ||
+          currentView === 'sales-path-page' ||
+          currentView === 'governance-page' ||
+          currentView === 'pricing-page' ||
+          currentView === 'about-page') && (
+          <WebsitePages
+            view={currentView}
+            lead={leads[0]}
+            opportunity={opportunities[0]}
+            quote={quotes[0]}
+            order={orders[0]}
+            invoice={invoices[0]}
+            revenueEntries={revenueEntries}
+            auditLogs={auditLogs}
+            onNavigateView={navigateView}
+            onNavigateHomeSection={navigateHomeSection}
+            onOpenWorkspaceTab={openWorkspaceAt}
+            onOpenDemo={(planName) => {
+              setDemoInitialPlan(planName || 'DeX Sales Business');
+              setDemoModalOpen(true);
+            }}
+            onPreviewPdf={(q) => setPdfQuote(q)}
             onTestRoleInWorkspace={(role) => {
               setCurrentRole(role);
               setSignedInUser({ name: currentActor, role });
@@ -494,6 +533,7 @@ export default function App() {
 
       {currentView !== 'workspace' && (
         <Footer
+          onNavigateView={navigateView}
           onNavigateHomeSection={navigateHomeSection}
           onOpenWorkspaceTab={openWorkspaceAt}
         />
